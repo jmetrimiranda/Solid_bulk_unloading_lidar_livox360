@@ -1,0 +1,22 @@
+{
+  "name": "livox-mid360s-humble",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "livox",
+  "workspaceFolder": "/root/ws_livox",
+  "shutdownAction": "none",
+  "overrideCommand": true,
+  "remoteUser": "root",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools-extension-pack",
+        "ms-python.python",
+        "ms-iot.vscode-ros",
+        "twxs.cmake"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

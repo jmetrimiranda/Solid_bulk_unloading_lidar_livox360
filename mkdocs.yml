@@ -1,0 +1,92 @@
+site_name: Livox Mid-360S — Guia de Campo / Field Guide
+site_description: Do primeiro teste de bancada ao Unitree Go2 — ROS 2 Humble, Docker, RViz2 e suporte impresso em 3D
+repo_url: https://github.com/jorgemetri/Solid_bulk_unloading_lidar_livox360
+edit_uri: ""
+
+theme:
+  name: material
+  language: pt
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - content.code.annotate
+    - search.suggest
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: true
+
+plugins:
+  - search:
+      lang: [pt, en]
+
+extra:
+  alternate:
+    - name: Português
+      link: /pt/
+      lang: pt
+    - name: English
+      link: /en/
+      lang: en
+
+nav:
+  - Início / Home: index.md
+  - Português:
+      - pt/index.md
+      - Como o sensor enxerga: pt/como-funciona.md
+      - Hardware e alimentação: pt/hardware.md
+      - Teste de bancada: pt/bancada.md
+      - Docker + ROS 2 + RViz2: pt/software.md
+      - Cobertura e varredura: pt/cobertura.md
+      - Suporte impresso 3D: pt/suporte.md
+      - Integração com o Go2: pt/go2.md
+      - FAST-LIO2 e SLAM: pt/slam.md
+      - Problemas comuns: pt/problemas.md
+  - English:
+      - en/index.md
+      - How the sensor sees: en/how-it-works.md
+      - Hardware and power: en/hardware.md
+      - Bench test: en/bench.md
+      - Docker + ROS 2 + RViz2: en/software.md
+      - Coverage and scanning: en/coverage.md
+      - 3D-printed mount: en/mount.md
+      - Go2 integration: en/go2.md
+      - FAST-LIO2 and SLAM: en/slam.md
+      - Troubleshooting: en/troubleshooting.md

@@ -1,0 +1,24 @@
+services:
+  livox:
+    build: .
+    image: livox-mid360s-humble:latest
+    container_name: livox
+    # network_mode: host é ESSENCIAL — o sensor fala UDP direto com o IP do host
+    # (portas 56100–56501). Sem isso o driver não recebe nada.
+    network_mode: host
+    ipc: host
+    tty: true
+    stdin_open: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      # - LIBGL_ALWAYS_SOFTWARE=1   # descomente se o RViz abrir com tela preta ou crashar
+    volumes:
+      # GUI (RViz2) via X11
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Sua config fica FORA da imagem: edite no host, sem rebuild
+      - ./config/MID360s_config.json:/root/ws_livox/install/livox_ros_driver2/share/livox_ros_driver2/config/MID360s_config.json
+      # A pasta do projeto dentro do container (útil pro VS Code e pros seus nós futuros)
+      - ./:/root/projeto
+    # gpus: all                     # descomente se tiver NVIDIA + nvidia-container-toolkit
+    command: bash

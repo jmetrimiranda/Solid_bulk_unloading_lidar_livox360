@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" font-family="DejaVu Sans, Verdana, sans-serif"><rect width="1120" height="660" fill="#f6f5f1"/>
+<text x="40" y="52" font-size="26" font-weight="bold" fill="#17181d">Campo de visão vertical — corte lateral</text>
+<text x="40" y="80" font-size="16" fill="#6b6b66">O leque tem 59° de abertura, mas não é simétrico: vai de −7° a +52°.</text>
+<path d="M 290 430 L 637.4 472.7 A 350 350 0 0 0 505.5 154.2 Z" fill="#1a7f7a" fill-opacity="0.16" stroke="#1a7f7a" stroke-width="2"/>
+<path d="M 290 430 L 438.9 448.3 A 150 150 0 0 1 290.0 580.0 Z" fill="#b02a2a" fill-opacity="0.12" stroke="#b02a2a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="280" y="542" font-size="15" fill="#b02a2a">cone cego</text>
+<text x="280" y="564" font-size="15" fill="#b02a2a">(83° para baixo)</text>
+<line x1="290" y1="430" x2="505.5" y2="154.2" stroke="#1a7f7a" stroke-width="2.5"/>
+<text x="515.5" y="159.2" font-size="16" fill="#1a7f7a">+52°  limite superior</text>
+<line x1="290" y1="430" x2="640.0" y2="430.0" stroke="#6b6b66" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="650.0" y="435.0" font-size="16" fill="#6b6b66">0°  horizonte</text>
+<line x1="290" y1="430" x2="637.4" y2="472.7" stroke="#1a7f7a" stroke-width="2.5"/>
+<text x="647.4" y="477.7" font-size="16" fill="#1a7f7a">−7°  limite inferior</text>
+<rect x="256" y="424" width="68" height="34" rx="5" fill="#24262b"/>
+<path d="M 260 430 a 30 30 0 0 1 60 0 Z" fill="#2f5f9e"/>
+<text x="290" y="482" font-size="15" fill="#17181d" text-anchor="middle">Mid-360S</text>
+<line x1="60" y1="605" x2="1080" y2="605" stroke="#dcd9d2" stroke-width="3"/>
+<text x="70" y="627" font-size="14" fill="#6b6b66">solo</text>
+<rect x="660" y="130" width="430" height="120" rx="10" fill="#ffffff" stroke="#dcd9d2" stroke-width="2"/>
+<text x="682" y="164" font-size="16" font-weight="bold" fill="#d2691e">Consequência de montagem</text>
+<text x="682" y="194" font-size="15" fill="#17181d">Plano sobre a mesa, 52° vão para o teto.</text>
+<text x="682" y="218" font-size="15" fill="#17181d">Inclinando 30–45° à frente, o leque desce</text>
+<text x="682" y="240" font-size="15" fill="#17181d">para o chão — onde estão os obstáculos.</text>
+</svg>
