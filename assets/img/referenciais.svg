@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 700" font-family="DejaVu Sans, Verdana, sans-serif"><rect width="1180" height="700" fill="#f6f5f1"/>
+<text x="40" y="50" font-size="26" font-weight="bold" fill="#17181d">Sistema de referência: onde a nuvem nasce e como movê-la</text>
+<text x="40" y="78" font-size="16" fill="#6b6b66">O driver publica tudo em livox_frame. Três caminhos levam a nuvem para outro referencial.</text>
+<rect x="60" y="110" width="380" height="330" rx="10" fill="#ffffff" stroke="#dcd9d2" stroke-width="2"/>
+<text x="250" y="142" font-size="17" font-weight="bold" fill="#17181d" text-anchor="middle">livox_frame</text>
+<line x1="250" y1="300" x2="345" y2="300" stroke="#b02a2a" stroke-width="3.5"/>
+<circle cx="345" cy="300" r="5" fill="#b02a2a"/>
+<text x="355" y="305" font-size="15" fill="#b02a2a">X frente</text>
+<line x1="250" y1="300" x2="250" y2="195" stroke="#1a7f7a" stroke-width="3.5"/>
+<circle cx="250" cy="195" r="5" fill="#1a7f7a"/>
+<text x="260" y="200" font-size="15" fill="#1a7f7a">Y esquerda</text>
+<line x1="250" y1="300" x2="188" y2="222" stroke="#2f5f9e" stroke-width="3.5"/>
+<circle cx="188" cy="222" r="5" fill="#2f5f9e"/>
+<text x="198" y="227" font-size="15" fill="#2f5f9e">Z cima</text>
+<rect x="220" y="300" width="60" height="30" rx="4" fill="#24262b"/>
+<path d="M 224 300 a 26 26 0 0 1 52 0 Z" fill="#2f5f9e"/>
+<text x="250" y="415" font-size="14" fill="#6b6b66" text-anchor="middle">origem = centro óptico do sensor</text>
+<rect x="480" y="110" width="640" height="98" rx="10" fill="#ffffff" stroke="#d2691e" stroke-width="2"/>
+<text x="502" y="140" font-size="17" font-weight="bold" fill="#d2691e">1 · extrinsic_parameter</text>
+<text x="502" y="166" font-size="15" fill="#17181d">Fica no config/MID360s_config.json.</text>
+<text x="502" y="188" font-size="15" fill="#17181d">O driver já devolve a nuvem girada.</text>
+<text x="830" y="166" font-size="15" fill="#6b6b66">Move os pontos de verdade.</text>
+<text x="830" y="188" font-size="15" fill="#6b6b66">Compensa a inclinação da montagem.</text>
+<rect x="480" y="222" width="640" height="98" rx="10" fill="#ffffff" stroke="#1a7f7a" stroke-width="2"/>
+<text x="502" y="252" font-size="17" font-weight="bold" fill="#1a7f7a">2 · frame_id no launch</text>
+<text x="502" y="278" font-size="15" fill="#17181d">Renomeia o frame das mensagens.</text>
+<text x="502" y="300" font-size="15" fill="#17181d">Não move ponto nenhum.</text>
+<text x="830" y="278" font-size="15" fill="#6b6b66">Só troca o rótulo.</text>
+<text x="830" y="300" font-size="15" fill="#6b6b66">Serve para casar com uma URDF.</text>
+<rect x="480" y="334" width="640" height="98" rx="10" fill="#ffffff" stroke="#2f5f9e" stroke-width="2"/>
+<text x="502" y="364" font-size="17" font-weight="bold" fill="#2f5f9e">3 · TF (o jeito ROS)</text>
+<text x="502" y="390" font-size="15" fill="#17181d">static_transform_publisher ou URDF.</text>
+<text x="502" y="412" font-size="15" fill="#17181d">A nuvem segue em livox_frame.</text>
+<text x="830" y="390" font-size="15" fill="#6b6b66">O ROS calcula a conversão.</text>
+<text x="830" y="412" font-size="15" fill="#6b6b66">É o caminho certo com SLAM.</text>
+<text x="40" y="482" font-size="17" font-weight="bold" fill="#17181d">Cadeia completa quando o SLAM entra</text>
+<rect x="60" y="500" width="53" height="44" rx="8" fill="#ffffff" stroke="#6b6b66" stroke-width="2.5"/>
+<text x="86.5" y="529" font-size="16" fill="#6b6b66" text-anchor="middle">map</text>
+<line x1="119" y1="522" x2="159" y2="522" stroke="#dcd9d2" stroke-width="3"/>
+<polygon points="159,516 171,522 159,528" fill="#dcd9d2"/>
+<rect x="177" y="500" width="64" height="44" rx="8" fill="#ffffff" stroke="#6b6b66" stroke-width="2.5"/>
+<text x="209.0" y="529" font-size="16" fill="#6b6b66" text-anchor="middle">odom</text>
+<line x1="247" y1="522" x2="287" y2="522" stroke="#dcd9d2" stroke-width="3"/>
+<polygon points="287,516 299,522 287,528" fill="#dcd9d2"/>
+<rect x="305" y="500" width="119" height="44" rx="8" fill="#ffffff" stroke="#2f5f9e" stroke-width="2.5"/>
+<text x="364.5" y="529" font-size="16" fill="#2f5f9e" text-anchor="middle">base_link</text>
+<line x1="430" y1="522" x2="470" y2="522" stroke="#dcd9d2" stroke-width="3"/>
+<polygon points="470,516 482,522 470,528" fill="#dcd9d2"/>
+<rect x="488" y="500" width="141" height="44" rx="8" fill="#ffffff" stroke="#1a7f7a" stroke-width="2.5"/>
+<text x="558.5" y="529" font-size="16" fill="#1a7f7a" text-anchor="middle">livox_frame</text>
+<text x="60" y="580" font-size="15" fill="#6b6b66">FAST-LIO2 publica map→odom→base_link. A ponta final, base_link→livox_frame, é sua: descreve onde o sensor está parafusado.</text>
+<text x="60" y="606" font-size="15" fill="#6b6b66">Sem SLAM só existe livox_frame — por isso a sala parece girar quando você move o sensor.</text>
+</svg>
