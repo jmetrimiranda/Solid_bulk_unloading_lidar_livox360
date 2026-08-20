@@ -70,6 +70,7 @@ nav:
   - Início / Home: index.md
   - Português:
       - pt/index.md
+      - Runbook de campo: pt/runbook.md
       - Como o sensor enxerga: pt/como-funciona.md
       - Hardware e alimentação: pt/hardware.md
       - Teste de bancada: pt/bancada.md
@@ -81,6 +82,7 @@ nav:
       - Problemas comuns: pt/problemas.md
   - English:
       - en/index.md
+      - Field runbook: en/runbook.md
       - How the sensor sees: en/how-it-works.md
       - Hardware and power: en/hardware.md
       - Bench test: en/bench.md

@@ -28,6 +28,12 @@ Cada degrau confirma uma camada. Se algo falhar, você sabe exatamente onde proc
 | Fixação | 4 furos M3, 5 mm de profundidade |
 | IP de fábrica | `192.168.1.1XX` (XX = 2 últimos dígitos do nº de série) |
 
+## Já montou? Vá direto ao runbook
+
+Se o hardware já está validado e você só quer capturar um mapa hoje, pule tudo e vá
+para o **[Runbook de campo](runbook.md)**: checklist, sequência de ligar, os quatro
+scripts de `scripts/` e a tabela de diagnóstico.
+
 ## Ordem de leitura
 
 1. [Hardware e alimentação](hardware.md) — o que veio na caixa e como energizar sem queimar nada

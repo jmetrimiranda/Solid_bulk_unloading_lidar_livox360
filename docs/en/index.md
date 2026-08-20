@@ -28,6 +28,12 @@ Each rung confirms one layer. When something fails, you know exactly where to lo
 | Mounting | 4× M3 holes, 5 mm deep |
 | Factory IP | `192.168.1.1XX` (XX = last two digits of the serial number) |
 
+## Already assembled? Go straight to the runbook
+
+If the hardware is validated and you just want to capture a map today, skip ahead to
+the **[Field runbook](runbook.md)**: checklist, power-up sequence, the four scripts
+under `scripts/` and the troubleshooting table.
+
 ## Reading order
 
 1. [Hardware and power](hardware.md) — what's in the box and how to energise it safely

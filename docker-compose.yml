@@ -12,13 +12,29 @@ services:
     environment:
       - DISPLAY=${DISPLAY}
       - QT_X11_NO_MITSHM=1
-      # - LIBGL_ALWAYS_SOFTWARE=1   # descomente se o RViz abrir com tela preta ou crashar
+      # --- NVIDIA: NAO resolve o RViz2 aqui dentro ---
+      # Testado: com a GPU exposta o RViz sobe, reporta OpenGl 4.6 e Global Status Ok,
+      # mas a viewport fica PRETA (problema do OGRE com a libglvnd desta base).
+      # Por isso o RViz2 roda no HOST -- ver scripts/02_rviz.sh e docs/pt/software.md.
+      # - NVIDIA_VISIBLE_DEVICES=all
+      # - NVIDIA_DRIVER_CAPABILITIES=all
+      # - __NV_PRIME_RENDER_OFFLOAD=1
+      # - __GLX_VENDOR_LIBRARY_NAME=nvidia
+      # Renderiza por software (llvmpipe): 1-4 FPS. So serve para abrir o RViz
+      # DENTRO do container em emergencia; o fluxo normal e o RViz no host.
+      - LIBGL_ALWAYS_SOFTWARE=1
     volumes:
-      # GUI (RViz2) via X11
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
-      # Sua config fica FORA da imagem: edite no host, sem rebuild
       - ./config/MID360s_config.json:/root/ws_livox/install/livox_ros_driver2/share/livox_ros_driver2/config/MID360s_config.json
-      # A pasta do projeto dentro do container (útil pro VS Code e pros seus nós futuros)
+      - ./config/mid360s_fastlio.yaml:/root/ws_livox/install/fast_lio/share/fast_lio/config/mid360s_fastlio.yaml
       - ./:/root/projeto
-    # gpus: all                     # descomente se tiver NVIDIA + nvidia-container-toolkit
+      - ./mapas:/root/mapas
+    # --- GPU: exige nvidia-container-toolkit instalado no host ---
+#    deploy:
+#      resources:
+#        reservations:
+#          devices:
+#            - driver: nvidia
+#              count: all
+#              capabilities: [gpu, graphics, compute, utility]
     command: bash

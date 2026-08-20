@@ -1,0 +1,50 @@
+# FAST-LIO2 — Livox Mid-360S
+# Baseado no mid360.yaml oficial, com os ajustes comentados abaixo.
+/**:
+    ros__parameters:
+        feature_extract_enable: false
+        point_filter_num: 1          # 1 = usa todos os pontos (mapa mais denso, mais CPU)
+        max_iteration: 3
+        filter_size_surf: 0.1        # 0.2–0.3 deixa o mapa mais fino em ambiente interno
+        filter_size_map: 0.1
+        cube_side_length: 1000.0
+        runtime_pos_log_enable: false
+        map_file_path: "/root/mapas/mapa.pcd"
+
+        common:
+            lid_topic: "/livox/lidar"
+            imu_topic: "/livox/imu"
+            time_sync_en: false
+            time_offset_lidar_to_imu: 0.0
+
+        preprocess:
+            lidar_type: 1            # 1 = Livox (assina CustomMsg, exige xfer_format=1)
+            scan_line: 4             # Mid-360/360S
+            blind: 0.5               # ignora pontos a menos de 0,5 m (o próprio suporte)
+            timestamp_unit: 3
+            scan_rate: 10
+
+        mapping:
+            acc_cov: 0.1
+            gyr_cov: 0.1
+            b_acc_cov: 0.0001
+            b_gyr_cov: 0.0001
+            fov_degree: 360.0
+            det_range: 100.0
+            extrinsic_est_en: true   # estima online a extrínseca IMU->lidar
+            extrinsic_T: [ -0.011, -0.02329, 0.04412 ]
+            extrinsic_R: [ 1., 0., 0.,
+                           0., 1., 0.,
+                           0., 0., 1. ]
+
+        publish:
+            path_en: true
+            effect_map_en: false
+            map_en: true
+            scan_publish_en: true
+            dense_publish_en: true  # true = nuvem global densa (pesado, mapa mais bonito)
+            scan_bodyframe_pub_en: true
+
+        pcd_save:
+            pcd_save_en: true        # salva o mapa em map_file_path ao encerrar (Ctrl+C)
+            interval: -1

@@ -104,3 +104,110 @@ docker compose down
 ```
 
 E só então desligue a fonte no POWER e desconecte o M12. **Nunca puxe o conector com o sensor energizado.**
+
+---
+
+## RViz2 no host, com a GPU NVIDIA
+
+!!! failure "O RViz2 dentro do container não renderiza — e não adianta insistir"
+    Esta foi a descoberta mais cara do projeto. Com a GPU NVIDIA exposta ao container
+    (`nvidia-container-toolkit` instalado, `capabilities: [gpu, graphics]`), o RViz2
+    sobe, reporta `OpenGl version: 4.6` e mostra `Global Status: Ok` — mas a viewport
+    3D fica **completamente preta**. Nem Grid, nem TF, nem nuvem.
+
+    Com `LIBGL_ALWAYS_SOFTWARE=1` ele desenha, via llvmpipe (`OpenGl version: 4.5`),
+    mas a **1–4 FPS** — inutilizável para caminhar mapeando.
+
+    Não é problema de OpenGL em geral: o `glxgears` roda a 33.000 FPS no mesmo
+    container. É específico do OGRE, o motor de renderização do RViz. A causa provável
+    é a falta de uma `libglvnd` compatível na base `osrf/ros:humble-desktop`.
+
+A solução adotada é simples: **o SLAM continua no container, só o RViz2 sai para o
+host**, onde o driver NVIDIA funciona sem intermediários. Resultado medido: ~31 FPS,
+com a nuvem a 10 Hz.
+
+### 1. ROS 2 Humble no host, via RoboStack
+
+O Ubuntu 26.04 (resolute) não tem pacotes apt do Humble. O caminho é conda:
+
+```bash
+# micromamba, se ainda nao tiver
+cd ~ && curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest \
+  | tar -xvj bin/micromamba
+mv bin/micromamba ~/.local/bin/ && micromamba shell init -s bash -r ~/micromamba
+
+# ambiente com o ROS 2 Humble completo (~2 GB)
+micromamba create -n ros_humble -c conda-forge -c robostack-staging ros-humble-desktop -y
+```
+
+De quebra, esse ambiente traz o `pcl_pcd2ply`, usado para converter os mapas.
+
+### 2. Conferir que a GPU é mesmo a NVIDIA
+
+```bash
+glxinfo | grep -i "opengl renderer"
+# OpenGL renderer string: NVIDIA GeForce RTX 5070 Laptop GPU/PCIe/SSE2
+```
+
+### 3. Abrir
+
+```bash
+./scripts/02_rviz.sh
+```
+
+O script confere as pré-condições e delega ao `ros2/rviz_host.sh`, que exporta o RMW,
+o domínio e as variáveis de GPU, e abre o RViz já com a config
+`ros2/host_fastlio.rviz` (Fixed Frame `camera_init`, nuvem colorida por altura,
+Decay Time 30 s).
+
+No terminal, a linha que importa:
+
+```
+[INFO] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+```
+
+!!! success "4.6 é a placa; 4.5 é software"
+    Se aparecer 4.5, algo derrubou a aceleração e você vai sentir nos FPS. Para
+    confirmar de forma independente que o processo está na NVIDIA:
+
+    ```bash
+    grep -o "libGLX_nvidia[^ ]*" /proc/$(pgrep rviz2)/maps | sort -u
+    ```
+
+!!! danger "CycloneDDS nos dois lados, sempre"
+    Host e container precisam do **mesmo** middleware, ou a nuvem nunca chega:
+
+    ```bash
+    export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+    ```
+
+    O detalhe cruel é que a descoberta funciona mesmo com middlewares diferentes —
+    `ros2 topic list` lista tudo e `ros2 topic info` mostra `Publisher count: 1` —
+    mas nenhum byte de dado trafega. Ver [FAST-LIO2 e SLAM](slam.md#rodando-ao-vivo).
+
+### E se eu quiser mesmo tentar a GPU no container?
+
+O `docker-compose.yml` tem o bloco de reserva de GPU comentado, junto com as variáveis
+que o driver NVIDIA exige para **gráficos** (não só computação):
+
+```yaml
+environment:
+  - NVIDIA_VISIBLE_DEVICES=all
+  - NVIDIA_DRIVER_CAPABILITIES=all      # 'all' inclui graphics
+deploy:
+  resources:
+    reservations:
+      devices:
+        - driver: nvidia
+          count: all
+          capabilities: [gpu, graphics, compute, utility]
+```
+
+`NVIDIA_DRIVER_CAPABILITIES` precisa incluir `graphics` — o padrão é só
+`compute,utility`, e sem isso o container ganha CUDA mas continua sem OpenGL. Ainda
+assim, **no caso deste projeto isso não resolveu a viewport preta**. O bloco fica
+documentado porque em outras bases de imagem o caminho funciona.
+
+!!! note "O FAST-LIO2 não precisa de GPU"
+    Ele roda em CPU — foi feito para Jetson e drone. A GPU só acelera a *renderização*
+    do RViz.
